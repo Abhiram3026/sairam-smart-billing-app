@@ -1,0 +1,30 @@
+// Paste the following rules in your Firebase Console -> Storage -> Rules tab
+
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Check if the user is authenticated
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Product Images: Any authenticated user can read (for billing screens),
+    // but only authenticated users can upload.
+    match /products/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn();
+    }
+    
+    // Store Logos and branding assets
+    match /assets/{allPaths=**} {
+      allow read: if true; // Public access for receipt rendering if needed
+      allow write: if isSignedIn();
+    }
+
+    // Default catch-all rule: Deny everything else
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

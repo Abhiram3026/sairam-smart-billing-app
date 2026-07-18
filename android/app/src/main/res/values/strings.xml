@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sri Lakshmi Sai Ram Fancy Store</string>
+    <string name="title_activity_main">Sri Lakshmi Sai Ram Fancy Store</string>
+    <string name="package_name">com.srilakshmisairam.fancystore</string>
+    <string name="custom_url_scheme">com.srilakshmisairam.fancystore</string>
+</resources>

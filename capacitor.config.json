@@ -1,0 +1,8 @@
+{
+  "appId": "com.srilakshmisairam.fancystore",
+  "appName": "Sri Lakshmi Sai Ram Fancy Store",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
