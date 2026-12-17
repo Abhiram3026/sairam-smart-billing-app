@@ -40,19 +40,19 @@ service cloud.firestore {
     // Products collection
     match /products/{productId} {
       // Both Owner and Staff can read and write products (for checkout stock decrementing)
-      allow read, write: if isSignedIn();
+      allow read, write: if isOwner() || isStaff();
     }
 
     // Customers collection
     match /customers/{customerId} {
       // Both Owner and Staff can read and write customer loyalty details
-      allow read, write: if isSignedIn();
+      allow read, write: if isOwner() || isStaff();
     }
 
     // Bills collection
     match /bills/{billId} {
       // Both Owner and Staff can read and write billing transaction data
-      allow read, write: if isSignedIn();
+      allow read, write: if isOwner() || isStaff();
     }
 
     // Settings collection
